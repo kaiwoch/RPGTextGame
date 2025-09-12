@@ -12,4 +12,5 @@ public:
 	bool IsAlive();
 
 	int GetHP();
+	void SetMaxHP(int max_hp);
 };

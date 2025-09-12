@@ -1,7 +1,10 @@
 #include "enemy.h"
 #include "player.h"
 
-Enemy::Enemy() {
+Enemy::Enemy(int hp, int damage, int reward) {
+	health.SetMaxHP(hp);
+	baseDamage = damage;
+	rewardCoins = reward;
 	state = EnumState::Idle;
 }
 
@@ -34,6 +37,14 @@ int Enemy::GetHP() {
 	return health.GetHP();
 }
 
-void Enemy::Attack(Player& player, int damage) {
-	player.TakeDamage(damage);
+void Enemy::Attack(Player& player) {
+	player.TakeDamage(baseDamage);
+}
+
+int Enemy::GetRewardCoins() {
+	return rewardCoins;
+}
+
+std::string Enemy::GetName() {
+	return name;
 }

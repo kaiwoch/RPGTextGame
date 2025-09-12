@@ -1,8 +1,11 @@
 #include <vector>
 #include <string>
 #include "shopItem.h"
-#include "wallet.h"
 #include "inventory.h"
+#include "wallet.h"
+
+class PotionItem;
+class WeaponItem;
 
 #pragma once
 
@@ -10,7 +13,7 @@ using namespace std;
 
 class Shop {
 private:
-	vector<ShopItem> items;
+	vector<ShopItem*> items;
 public:
 	Shop();
 	void BuyItem(Wallet& wallet, string itemName, Inventory& inventory);

@@ -4,33 +4,46 @@
 	#include "shop.h"
 	#include "enemy.h"
 	#include "time.h"
+	#include "OrcEnemy.h"
+	#include "WolfEnemy.h"
+	#include "BossEnemy.h"
+	#include "PotionItem.h"
 
 	using namespace std;
 
-	void PrintHUD(Player& player, Enemy& enemy);
+	void PrintHUD(Player& player, Enemy* enemy);
 
 	int main() {
 		srand(time(NULL));
 		setlocale(LC_ALL, "RU");
 
-		Player player;
-		Enemy enemy;
+		Player* player = new Player();
+		Enemy* enemy = nullptr;
 		Shop shop;
 
 		while(true) {
 			system("cls");
+			if (enemy != nullptr) {
+				if (EnumState::Die == enemy->Update()) {
+					delete enemy;
+					enemy = nullptr;
+				}	
+			}
 
-			if (player.GetHP() <= 0) {
+			if (enemy == nullptr) {
+
+				int rand_num = rand() % 3;
+				if (rand_num == 0) enemy = new OrcEnemy();
+				else if (rand_num == 1) enemy = new WolfEnemy();
+				else if (rand_num == 2) enemy = new BossEnemy();
+			}
+
+			if (player->GetHP() <= 0) {
 				cout << "GAME OVER!" << endl;
 				break;
 			}
 
-			if (EnumState::Die == enemy.Update()) {
-				Enemy newEnemy;
-				enemy = newEnemy;
-			}
-
-			PrintHUD(player, enemy);
+			PrintHUD(*player, enemy);
 
 			int choise;
 
@@ -46,13 +59,13 @@
 
 			switch(choise){
 			case 1:
-				player.Attack(enemy, 1 + rand() % 30);
-				enemy.Attack(player, 1 + rand() % 30);
+				player->Attack(*enemy);
+				enemy->Attack(*player);
 				break;
 			case 2:
 				while(true) {
 					system("cls");
-					PrintHUD(player, enemy);
+					PrintHUD(*player, enemy);
 					string input;
 					shop.GetShop();
 					cout << "Type \"e\" to exit." << endl;
@@ -60,25 +73,29 @@
 					if(input == "e") {
 						break;
 					}
-					player.BuyItem(shop, input);
+					player->BuyItem(shop, input);
 				}
 				break;
 			case 3:
-				enemy.Attack(player, 1 + rand() % 30);
+				enemy->Attack(*player);
 				break;
 			case 4:
 				string input;
 				cin >> input;
-				player.UseItem(input);
+				ShopItem* item = player->FindItem(input);
+				if (item != nullptr) {
+					item->UseItem(*player);
+				}
 			}
 
 		}
+
 		return 0;
 	}
 
-	void PrintHUD(Player& player, Enemy& enemy) {
+	void PrintHUD(Player& player, Enemy* enemy) {
 		cout << "=========================================" << endl;
-		cout << "Player HP: " << player.GetHP() << "             " << "Enemy HP: " << enemy.GetHP() << endl;
+		cout << "Player HP: " << player.GetHP() << "             " << enemy->GetName() << " HP: " << enemy->GetHP() << endl;
 		cout << "Money: " << player.GetBalance() << endl;
 		cout << "=========================================" << endl;
 		cout << "Inventory:" << endl;

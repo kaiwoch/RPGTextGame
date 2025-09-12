@@ -1,2 +1,1 @@
-g++ shop.cpp shopItem.cpp wallet.cpp player.cpp inventory.cpp enemy.cpp health.cpp main.cpp
-a.exe
+g++ shop.cpp shopItem.cpp wallet.cpp player.cpp inventory.cpp enemy.cpp health.cpp OrcEnemy.cpp WolfEnemy.cpp BossEnemy.cpp PotionItem.cpp WeaponItem.cpp main.cpp

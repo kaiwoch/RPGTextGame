@@ -1,4 +1,5 @@
 #include "health.h"
+#include "string"
 
 #pragma once
 
@@ -12,16 +13,21 @@ enum class EnumState {
 };
 
 class Enemy {
-private:
+protected:
+	std::string name;
 	EnumState state;
 	Health health;
+	int baseDamage;
+	int rewardCoins;
 public:
-	Enemy();
+	Enemy(int hp, int damage, int reward);
 
 	EnumState Update();
 	void ChangeState(EnumState state);
 	void TakeDamage(int damage);
-	void Attack(Player& player, int damage);
+	virtual void Attack(Player& player);
 
 	int GetHP();
+	int GetRewardCoins();
+	std::string GetName();
 };

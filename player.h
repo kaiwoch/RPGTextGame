@@ -14,12 +14,16 @@ private:
 	Health health;
 	Wallet wallet;
 	Inventory inventory;
+	int attackPower;
 public:
-	void Attack(Enemy& enemy, int damage);
+	Player();
+	void Attack(Enemy& enemy);
 	void TakeDamage(int amount);
 	void ClaimCoins(int coins);
 	void BuyItem(Shop& shop, string itemName);
-	void UseItem(string name);
+	ShopItem* FindItem(string name);
+	void Heal(int amount);
+	void AddAttack(int amount);
 
 	int GetHP();
 	void GetInventory();

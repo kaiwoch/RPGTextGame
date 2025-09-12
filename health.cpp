@@ -31,3 +31,8 @@ bool Health::IsAlive() {
 int Health::GetHP() {
 	return curr_hp;
 }
+
+void Health::SetMaxHP(int max_hp) {
+	this->max_hp = max_hp;
+	curr_hp = max_hp;
+}

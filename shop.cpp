@@ -1,22 +1,24 @@
 #include <iostream>
+#include "PotionItem.h"
+#include "WeaponItem.h"
 #include "shop.h"
 
 
 Shop::Shop() {
-	ShopItem banana("banana", 15, 15);
-	ShopItem apple("apple", 10, 10);
-	ShopItem medicineBox("medicine", 100, 50);
-	items = {banana, apple, medicineBox};
+	PotionItem* healFlask = new PotionItem("HealFlask", 10, 10, "HP +10");
+	WeaponItem* axe = new WeaponItem("Axe", 50, 2, "ATK x2");
+	
+	items = {healFlask, axe};
 }
 
 void Shop::BuyItem(Wallet& wallet, string itemName, Inventory& inventory) {
 	bool flag = false;
 
 	for (unsigned int i = 0; i < items.size(); i++) {
-		if(items[i].GetName() == itemName) {
-			if(items[i].GetPrice() <= wallet.GetBalance()) {
+		if(items[i]->GetName() == itemName) {
+			if(items[i]->GetPrice() <= wallet.GetBalance()) {
 				if (inventory.AddItem(items[i])) {
-					wallet.SpendCoins(items[i].GetPrice());
+					wallet.SpendCoins(items[i]->GetPrice());
 					cout << "Success!" << endl;
 				}
 			}
@@ -27,6 +29,6 @@ void Shop::BuyItem(Wallet& wallet, string itemName, Inventory& inventory) {
 void Shop::GetShop() {
 	cout << "Shop:" << endl;
 	for (unsigned int i = 0; i < items.size(); i++) {
-		cout << "Name: " << items[i].GetName() << "|" << " Price: " << items[i].GetPrice() << "|" << " Heal: " << items[i].GetHeal() << endl;
+		cout << "Name: " << items[i]->GetName() << " | " << "Price: " << items[i]->GetPrice() << " | " << "BUF: " << items[i]->GetDescription() << endl;
 	}
 }

@@ -9,10 +9,10 @@ using namespace std;
 
 class Inventory {
 private:
-	vector<ShopItem> bag;
+	vector<ShopItem*> bag;
 public:
-	bool AddItem(ShopItem item);
-	void RemoveItem(ShopItem item);
+	bool AddItem(ShopItem* item);
+	void RemoveItem(ShopItem* item);
 	void GetInventory();
 	ShopItem* FindItem(string name);
 };

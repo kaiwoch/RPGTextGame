@@ -1,12 +1,12 @@
 #include "shopItem.h"
 
-ShopItem::ShopItem(string name, int price, int heal) {
+ShopItem::ShopItem(std::string name, int price, std::string description) {
 	this->name = name;
 	this->price = price;
-	this->heal = heal;
+	this->description = description;
 }
 
-string ShopItem::GetName() {
+std::string ShopItem::GetName() {
 	return name;
 }
 
@@ -14,10 +14,10 @@ int ShopItem::GetPrice() {
 	return price;
 }
 
-int ShopItem::GetHeal() {
-	return heal;
+std::string ShopItem::GetDescription() {
+	return description;
 }
 
-void ShopItem::UseItem(Health& health) {
-	health.Heal(heal);
-}
+
+void ShopItem::UseItem(Player& player) {
+} 

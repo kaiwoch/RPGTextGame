@@ -1,19 +1,22 @@
 #include <string>
-#include "health.h"
+//#include "player.h"
 #pragma once
 
-using namespace std;
+class Player;
 
 class ShopItem {
 private:
-	string name;
+	std::string name;
 	int price;
-	int heal;
+	std::string description;
 public:
-	ShopItem(string name, int price, int heal);
+	ShopItem(std::string name, int price, std::string description);
 
-	string GetName();
+	std::string GetName();
 	int GetPrice();
-	int GetHeal();
-	void UseItem(Health& health);
+	std::string GetDescription(); //
+
+	virtual void UseItem(Player& player);
+
+	virtual ~ShopItem() {};
 };
