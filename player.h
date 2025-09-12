@@ -15,6 +15,7 @@ private:
 	Wallet wallet;
 	Inventory inventory;
 	int attackPower;
+	int defenctPower;
 public:
 	Player();
 	void Attack(Enemy& enemy);
@@ -24,6 +25,7 @@ public:
 	ShopItem* FindItem(string name);
 	void Heal(int amount);
 	void AddAttack(int amount);
+	void AddDefence(int amount);
 
 	int GetHP();
 	void GetInventory();

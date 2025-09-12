@@ -2,6 +2,7 @@
 
 Player::Player() {
 	attackPower = 20;
+	defenctPower = 0;
 }
 
 void Player::BuyItem(Shop& shop, string itemName) {
@@ -37,6 +38,10 @@ void Player::AddAttack(int amount) {
 	attackPower *= amount;
 }
 
+void Player::AddDefence(int amount) {
+	defenctPower += amount;
+}
+
 int Player::GetHP() {
 	return health.GetHP();
 }
@@ -46,7 +51,7 @@ void Player::GetInventory() {
 }
 
 void Player::TakeDamage(int amount) {
-	health.TakeDamage(amount);
+	health.TakeDamage(amount - (amount * defenctPower / 100));
 }
 
 int Player::GetBalance() {

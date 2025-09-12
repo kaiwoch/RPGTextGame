@@ -6,6 +6,7 @@
 
 class PotionItem;
 class WeaponItem;
+class DefenceItem;
 
 #pragma once
 
